@@ -1,0 +1,8 @@
+{
+  "name": "Electronics Seller And buyer",
+  "description": "Commission-based electronics marketplace with Telebirr and CBE payment verification, device trade-in inbox, and role-isolated admin and manager consoles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

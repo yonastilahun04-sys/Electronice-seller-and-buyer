@@ -201,7 +201,7 @@ function createInitialState(): DatabaseState {
         stock: 2,
         summary: 'Pro Laptop + Unlocked Smartphone + ANC Studio Headphones',
         description:
-          'Complete inspected mobile workstation kit assembled by our Addis Ababa technical bench. Includes a certified aluminum laptop, unlocked 5G smartphone, and studio noise-cancelling headphones under one unified invoice.',
+          'Complete inspected mobile workstation kit assembled by our technical verification team. Includes a certified aluminum laptop, unlocked 5G smartphone, and studio noise-cancelling headphones under one unified invoice.',
         specs: [
           { label: 'Laptop', value: '14" Pro Workstation (16GB / 512GB)' },
           { label: 'Phone', value: 'Unlocked Titanium 5G (128GB)' },

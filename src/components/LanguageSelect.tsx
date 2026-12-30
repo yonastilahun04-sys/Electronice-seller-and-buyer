@@ -11,21 +11,23 @@ export function LanguageSelect({ tone = 'light' }: LanguageSelectProps) {
 
   const colorClasses =
     tone === 'dark'
-      ? 'text-white/90 hover:text-white border-white/20 bg-white/10'
-      : 'text-[#475569] hover:text-[#0F172A] border-[#E2E8F0] bg-white';
+      ? 'text-white hover:bg-white/15 border-white/25 bg-white/10'
+      : 'text-[#5C6964] hover:text-[#14231E] border-[#E5E2D9] bg-white';
 
   return (
-    <label className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${colorClasses}`}>
+    <label
+      className={`inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border text-[11px] sm:text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${colorClasses}`}
+    >
       <Globe className="w-3.5 h-3.5 shrink-0 stroke-[1.75]" aria-hidden="true" />
       <span className="sr-only">Language</span>
       <select
         value={lang}
         onChange={(e) => setLang(e.target.value as LanguageCode)}
         aria-label="Select language"
-        className="bg-transparent focus:outline-none cursor-pointer text-xs font-medium pr-1"
+        className="bg-transparent focus:outline-none cursor-pointer text-[11px] sm:text-xs font-medium pr-0.5 max-w-[74px] sm:max-w-none truncate"
       >
         {LANGUAGE_OPTIONS.map((opt) => (
-          <option key={opt.code} value={opt.code} className="text-[#0F172A] bg-white">
+          <option key={opt.code} value={opt.code} className="text-[#14231E] bg-white">
             {opt.label}
           </option>
         ))}

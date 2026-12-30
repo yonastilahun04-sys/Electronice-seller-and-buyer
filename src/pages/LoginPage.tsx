@@ -40,8 +40,8 @@ export function LoginPage() {
 
   return (
     <StorefrontLayout>
-      <div className="max-w-md mx-auto px-6 py-16">
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-8">
+      <div className="w-full px-3 sm:px-6 py-10 sm:py-16">
+        <div className="max-w-md mx-auto bg-white border border-[#E5E2D9] rounded-xl p-5 sm:p-8">
           <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg mb-6">
             <button
               type="button"
@@ -50,7 +50,7 @@ export function LoginPage() {
                 setError(null);
               }}
               className={`flex-1 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
-                mode === 'login' ? 'bg-white text-[#0F172A] shadow-sm' : 'text-[#475569]'
+                mode === 'login' ? 'bg-white text-[#14231E] shadow-sm' : 'text-[#5C6964]'
               }`}
             >
               {t('auth.signIn')}
@@ -62,17 +62,17 @@ export function LoginPage() {
                 setError(null);
               }}
               className={`flex-1 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
-                mode === 'register' ? 'bg-white text-[#0F172A] shadow-sm' : 'text-[#475569]'
+                mode === 'register' ? 'bg-white text-[#14231E] shadow-sm' : 'text-[#5C6964]'
               }`}
             >
               {t('auth.createAccount')}
             </button>
           </div>
 
-          <h1 className="font-display text-xl font-bold text-[#0F172A]">
+          <h1 className="font-display text-xl font-bold text-[#14231E]">
             {mode === 'login' ? t('auth.customerSignIn') : t('auth.customerRegister')}
           </h1>
-          <p className="mt-1 text-xs text-[#475569]">
+          <p className="mt-1 text-xs text-[#5C6964]">
             {mode === 'login' ? t('auth.signInDesc') : t('auth.registerDesc')}
           </p>
 
@@ -80,42 +80,42 @@ export function LoginPage() {
             {mode === 'register' && (
               <>
                 <label className="block">
-                  <span className="text-xs font-medium text-[#475569]">{t('auth.fullName')}</span>
+                  <span className="text-xs font-medium text-[#5C6964]">{t('auth.fullName')}</span>
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="mt-1.5 w-full px-3 py-2.5 text-sm border border-[#E2E8F0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0A4D3C]/20 focus:border-[#0A4D3C]"
+                    className="mt-1.5 w-full px-3 py-2.5 text-sm border border-[#E5E2D9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0C5A46]/20 focus:border-[#0C5A46]"
                   />
                 </label>
                 <label className="block">
-                  <span className="text-xs font-medium text-[#475569]">{t('auth.phone')}</span>
+                  <span className="text-xs font-medium text-[#5C6964]">{t('auth.phone')}</span>
                   <input
                     type="tel"
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+251 9XX XXX XXX"
-                    className="mt-1.5 w-full px-3 py-2.5 text-sm border border-[#E2E8F0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0A4D3C]/20 focus:border-[#0A4D3C]"
+                    className="mt-1.5 w-full px-3 py-2.5 text-sm border border-[#E5E2D9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0C5A46]/20 focus:border-[#0C5A46]"
                   />
                 </label>
               </>
             )}
 
             <label className="block">
-              <span className="text-xs font-medium text-[#475569]">{t('auth.email')}</span>
+              <span className="text-xs font-medium text-[#5C6964]">{t('auth.email')}</span>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1.5 w-full px-3 py-2.5 text-sm border border-[#E2E8F0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0A4D3C]/20 focus:border-[#0A4D3C]"
+                className="mt-1.5 w-full px-3 py-2.5 text-sm border border-[#E5E2D9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0C5A46]/20 focus:border-[#0C5A46]"
               />
             </label>
 
             <label className="block">
-              <span className="text-xs font-medium text-[#475569]">{t('auth.password')}</span>
+              <span className="text-xs font-medium text-[#5C6964]">{t('auth.password')}</span>
               <input
                 type="password"
                 required
@@ -123,7 +123,7 @@ export function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={mode === 'register' ? t('auth.minPassword') : ''}
-                className="mt-1.5 w-full px-3 py-2.5 text-sm border border-[#E2E8F0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0A4D3C]/20 focus:border-[#0A4D3C]"
+                className="mt-1.5 w-full px-3 py-2.5 text-sm border border-[#E5E2D9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0C5A46]/20 focus:border-[#0C5A46]"
               />
             </label>
 
@@ -136,7 +136,7 @@ export function LoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 px-4 text-sm font-semibold text-white bg-[#0A4D3C] hover:bg-[#083D30] rounded-lg transition-colors disabled:opacity-50 cursor-pointer"
+              className="w-full py-2.5 px-4 text-sm font-semibold text-white bg-[#0C5A46] hover:bg-[#084435] rounded-lg transition-colors disabled:opacity-50 cursor-pointer"
             >
               {submitting
                 ? t('auth.pleaseWait')

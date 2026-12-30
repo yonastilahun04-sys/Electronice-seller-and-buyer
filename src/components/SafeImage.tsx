@@ -17,7 +17,7 @@ export function SafeImage({ src, alt, className = 'w-full h-full object-cover' }
   if (!src || failed) {
     return (
       <div
-        className="w-full h-full bg-slate-100 flex flex-col items-center justify-center text-slate-400 p-4 text-center"
+        className="w-full h-full bg-[#F7F6F2] flex flex-col items-center justify-center text-slate-400 p-4 text-center"
         role="img"
         aria-label={alt}
       >
@@ -87,7 +87,7 @@ export function AuthenticatedReceiptImage({ filename, token, alt }: Authenticate
 
   if (error) {
     return (
-      <div className="w-full h-56 bg-slate-100 border border-slate-200 rounded-lg flex items-center justify-center text-sm text-slate-500 px-4 text-center">
+      <div className="w-full h-56 bg-[#F7F6F2] border border-slate-200 rounded-lg flex items-center justify-center text-sm text-slate-500 px-4 text-center">
         {error}
       </div>
     );
@@ -95,7 +95,7 @@ export function AuthenticatedReceiptImage({ filename, token, alt }: Authenticate
 
   if (!objectUrl) {
     return (
-      <div className="w-full h-56 bg-slate-100 border border-slate-200 rounded-lg flex items-center justify-center text-sm text-slate-500">
+      <div className="w-full h-56 bg-[#F7F6F2] border border-slate-200 rounded-lg flex items-center justify-center text-sm text-slate-500">
         Loading receipt image...
       </div>
     );

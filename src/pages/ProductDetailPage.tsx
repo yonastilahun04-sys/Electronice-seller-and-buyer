@@ -43,10 +43,10 @@ export function ProductDetailPage() {
 
   return (
     <StorefrontLayout>
-      <div className="max-w-[1200px] mx-auto px-6 py-10">
+      <div className="w-full px-3 sm:px-6 lg:px-8 xl:px-10 py-5 sm:py-8">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#475569] hover:text-[#0F172A] mb-8"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5C6964] hover:text-[#14231E] mb-8"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           {t('pdp.back')}
@@ -54,22 +54,22 @@ export function ProductDetailPage() {
 
         {loading && (
           <div className="grid lg:grid-cols-12 gap-10 animate-pulse">
-            <div className="lg:col-span-7 aspect-[4/3] bg-slate-100 rounded-xl" />
+            <div className="lg:col-span-7 aspect-[4/3] bg-[#F7F6F2] rounded-xl" />
             <div className="lg:col-span-5 space-y-4">
-              <div className="h-4 w-32 bg-slate-100 rounded" />
-              <div className="h-8 w-3/4 bg-slate-100 rounded" />
-              <div className="h-6 w-1/3 bg-slate-100 rounded" />
-              <div className="h-24 w-full bg-slate-100 rounded" />
+              <div className="h-4 w-32 bg-[#F7F6F2] rounded" />
+              <div className="h-8 w-3/4 bg-[#F7F6F2] rounded" />
+              <div className="h-6 w-1/3 bg-[#F7F6F2] rounded" />
+              <div className="h-24 w-full bg-[#F7F6F2] rounded" />
             </div>
           </div>
         )}
 
         {error && !loading && (
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-10 text-center">
-            <p className="text-sm font-medium text-[#0F172A]">{error}</p>
+          <div className="bg-white border border-[#E5E2D9] rounded-xl p-10 text-center">
+            <p className="text-sm font-medium text-[#14231E]">{error}</p>
             <Link
               to="/"
-              className="inline-block mt-4 text-xs font-semibold text-[#0A4D3C] underline underline-offset-4"
+              className="inline-block mt-4 text-xs font-semibold text-[#0C5A46] underline underline-offset-4"
             >
               {t('pdp.back')}
             </Link>
@@ -85,7 +85,7 @@ export function ProductDetailPage() {
                 const hasMultiple = gallery.length > 1;
                 return (
                   <div className="space-y-3">
-                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 border border-[#E2E8F0]">
+                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#F7F6F2] border border-[#E5E2D9]">
                       <SafeImage
                         src={gallery[safeIdx]}
                         alt={`${product.title} — photo ${safeIdx + 1}`}
@@ -98,7 +98,7 @@ export function ProductDetailPage() {
                               setActiveImageIndex((safeIdx - 1 + gallery.length) % gallery.length)
                             }
                             aria-label="Previous photo"
-                            className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-[#E2E8F0] flex items-center justify-center text-[#0F172A] cursor-pointer"
+                            className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-[#E5E2D9] flex items-center justify-center text-[#14231E] cursor-pointer"
                           >
                             <ChevronLeft className="w-4 h-4" />
                           </button>
@@ -106,11 +106,11 @@ export function ProductDetailPage() {
                             type="button"
                             onClick={() => setActiveImageIndex((safeIdx + 1) % gallery.length)}
                             aria-label="Next photo"
-                            className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-[#E2E8F0] flex items-center justify-center text-[#0F172A] cursor-pointer"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-[#E5E2D9] flex items-center justify-center text-[#14231E] cursor-pointer"
                           >
                             <ChevronRight className="w-4 h-4" />
                           </button>
-                          <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-[#0F172A]/75 text-white font-mono text-[11px] tabular-nums">
+                          <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-[#14231E]/75 text-white font-mono text-[11px] tabular-nums">
                             {safeIdx + 1} / {gallery.length}
                           </span>
                         </>
@@ -127,10 +127,10 @@ export function ProductDetailPage() {
                               type="button"
                               onClick={() => setActiveImageIndex(idx)}
                               aria-label={`View photo ${idx + 1}`}
-                              className={`aspect-[4/3] rounded-lg overflow-hidden border-2 transition-colors cursor-pointer bg-slate-100 ${
+                              className={`aspect-[4/3] rounded-lg overflow-hidden border-2 transition-colors cursor-pointer bg-[#F7F6F2] ${
                                 isActive
-                                  ? 'border-[#0A4D3C]'
-                                  : 'border-[#E2E8F0] opacity-75 hover:opacity-100'
+                                  ? 'border-[#0C5A46]'
+                                  : 'border-[#E5E2D9] opacity-75 hover:opacity-100'
                               }`}
                             >
                               <SafeImage
@@ -147,17 +147,17 @@ export function ProductDetailPage() {
               })()}
 
               {product.specs.length > 0 && (
-                <div className="mt-10 bg-white border border-[#E2E8F0] rounded-xl overflow-hidden">
-                  <div className="px-6 py-4 border-b border-[#E2E8F0]">
-                    <h2 className="font-display text-sm font-semibold text-[#0F172A]">
+                <div className="mt-10 bg-white border border-[#E5E2D9] rounded-xl overflow-hidden">
+                  <div className="px-6 py-4 border-b border-[#E5E2D9]">
+                    <h2 className="font-display text-sm font-semibold text-[#14231E]">
                       {t('pdp.specs')}
                     </h2>
                   </div>
-                  <dl className="divide-y divide-[#E2E8F0]">
+                  <dl className="divide-y divide-[#E5E2D9]">
                     {product.specs.map((spec) => (
                       <div key={spec.label} className="px-6 py-3.5 grid grid-cols-3 gap-4 text-sm">
-                        <dt className="text-[#475569]">{spec.label}</dt>
-                        <dd className="col-span-2 font-medium text-[#0F172A]">{spec.value}</dd>
+                        <dt className="text-[#5C6964]">{spec.label}</dt>
+                        <dd className="col-span-2 font-medium text-[#14231E]">{spec.value}</dd>
                       </div>
                     ))}
                   </dl>
@@ -165,8 +165,8 @@ export function ProductDetailPage() {
               )}
             </div>
 
-            <div className="lg:col-span-5 lg:sticky lg:top-24 bg-white border border-[#E2E8F0] rounded-xl p-7">
-              <div className="flex items-center gap-2 text-xs text-[#475569] flex-wrap">
+            <div className="lg:col-span-5 lg:sticky lg:top-24 bg-white border border-[#E5E2D9] rounded-xl p-7">
+              <div className="flex items-center gap-2 text-xs text-[#5C6964] flex-wrap">
                 <span>{product.brand}</span>
                 <span aria-hidden="true">·</span>
                 <span>{tCategory(product.category)}</span>
@@ -174,32 +174,32 @@ export function ProductDetailPage() {
                 <span className="font-mono">{product.sku}</span>
               </div>
 
-              <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0F172A] leading-snug">
+              <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#14231E] leading-snug">
                 {product.title}
               </h1>
 
-              <p className="mt-4 font-mono text-2xl font-semibold tabular-nums text-[#0F172A]">
+              <p className="mt-4 font-mono text-2xl font-semibold tabular-nums text-[#14231E]">
                 {formatEtb(product.priceEtb)}
               </p>
 
-              <p className="mt-1 text-xs text-[#475569]">
+              <p className="mt-1 text-xs text-[#5C6964]">
                 {t('pdp.condition')}: {tCondition(product.condition)} ·{' '}
                 {product.stock > 0
                   ? t('pdp.available', { count: product.stock })
                   : t('pdp.outOfStock')}
               </p>
 
-              <p className="mt-5 text-sm leading-relaxed text-[#475569]">{product.description}</p>
+              <p className="mt-5 text-sm leading-relaxed text-[#5C6964]">{product.description}</p>
 
-              <div className="mt-6 pt-6 border-t border-[#E2E8F0]">
+              <div className="mt-6 pt-6 border-t border-[#E5E2D9]">
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-medium text-[#475569]">{t('pdp.quantity')}</span>
-                  <div className="inline-flex items-center border border-[#E2E8F0] rounded-lg">
+                  <span className="text-xs font-medium text-[#5C6964]">{t('pdp.quantity')}</span>
+                  <div className="inline-flex items-center border border-[#E5E2D9] rounded-lg">
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                       aria-label="Decrease quantity"
-                      className="p-2 text-[#475569] hover:text-[#0F172A] cursor-pointer"
+                      className="p-2 text-[#5C6964] hover:text-[#14231E] cursor-pointer"
                     >
                       <Minus className="w-4 h-4" />
                     </button>
@@ -208,7 +208,7 @@ export function ProductDetailPage() {
                       type="button"
                       onClick={() => setQuantity((q) => Math.min(Math.max(1, product.stock), q + 1))}
                       aria-label="Increase quantity"
-                      className="p-2 text-[#475569] hover:text-[#0F172A] cursor-pointer"
+                      className="p-2 text-[#5C6964] hover:text-[#14231E] cursor-pointer"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
@@ -223,7 +223,7 @@ export function ProductDetailPage() {
                       addItem(product, quantity);
                       navigate('/checkout');
                     }}
-                    className="w-full py-3 px-4 text-sm font-semibold text-white bg-[#0A4D3C] hover:bg-[#083D30] rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-full py-3 px-4 text-sm font-semibold text-white bg-[#0C5A46] hover:bg-[#084435] rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     {t('pdp.buyNow')}
                   </button>
@@ -231,13 +231,13 @@ export function ProductDetailPage() {
                     type="button"
                     disabled={product.stock <= 0}
                     onClick={() => addItem(product, quantity)}
-                    className="w-full py-3 px-4 text-sm font-semibold text-[#0F172A] bg-white border border-[#E2E8F0] hover:bg-slate-50 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-full py-3 px-4 text-sm font-semibold text-[#14231E] bg-white border border-[#E5E2D9] hover:bg-slate-50 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     {t('catalog.addToBag')}
                   </button>
                 </div>
 
-                <p className="mt-5 text-xs text-[#475569] leading-relaxed">{t('pdp.note')}</p>
+                <p className="mt-5 text-xs text-[#5C6964] leading-relaxed">{t('pdp.note')}</p>
               </div>
             </div>
           </div>

@@ -7,7 +7,7 @@ interface AuthContextValue {
   token: string | null;
   login: (email: string, password: string) => Promise<User>;
   register: (payload: { name: string; email: string; phone: string; password: string }) => Promise<User>;
-  staffLogin: (email: string, password: string) => Promise<User>;
+  staffLogin: (email: string, password: string, role?: 'ADMIN' | 'MANAGER') => Promise<User>;
   bootstrapManager: (payload: { name: string; email: string; phone: string; password: string }) => Promise<User>;
   refreshMe: () => Promise<User | null>;
   logout: () => void;
@@ -44,10 +44,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [],
   );
 
-  const staffLogin = useCallback(async (email: string, password: string) => {
+  const staffLogin = useCallback(async (email: string, password: string, role?: 'ADMIN' | 'MANAGER') => {
     const res = await apiFetch<{ token: string; user: User }>('/api/auth/staff-login', {
       method: 'POST',
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email, password, role }),
     });
     setToken(res.token);
     setUser(res.user);

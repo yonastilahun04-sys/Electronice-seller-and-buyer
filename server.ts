@@ -83,6 +83,10 @@ const loginSchema = z.object({
   password: z.string().min(1).max(128),
 });
 
+const staffLoginSchema = loginSchema.extend({
+  role: z.enum(['ADMIN', 'MANAGER']).optional(),
+});
+
 const adminCreateSchema = z.object({
   name: z.string().trim().min(2).max(100),
   email: z.string().trim().email().max(160),
@@ -487,7 +491,7 @@ async function startServer() {
   });
 
   app.post('/api/auth/staff-login', (req, res) => {
-    const parsed = loginSchema.safeParse(req.body);
+    const parsed = staffLoginSchema.safeParse(req.body);
     if (!parsed.success) {
       handleValidationError(res, parsed.error);
       return;
@@ -500,6 +504,10 @@ async function startServer() {
 
     // Environment-configured Manager password takes precedence over stored hash
     if (envPassword && timingSafeStringEqual(email, envEmail) && timingSafeStringEqual(parsed.data.password, envPassword)) {
+      if (parsed.data.role === 'ADMIN') {
+        res.status(403).json({ error: 'This account is restricted to the Manager portal.' });
+        return;
+      }
       const now = new Date().toISOString();
       let manager = db.users.find((u) => u.email === email);
       if (!manager) {
@@ -536,6 +544,15 @@ async function startServer() {
     }
     if (user.role !== 'ADMIN' && user.role !== 'MANAGER') {
       res.status(403).json({ error: 'This portal is restricted to authorized staff only.' });
+      return;
+    }
+    if (parsed.data.role && user.role !== parsed.data.role) {
+      res.status(403).json({
+        error:
+          parsed.data.role === 'MANAGER'
+            ? 'This account is not authorized for the Manager portal.'
+            : 'This account is not authorized for the Admin portal.',
+      });
       return;
     }
     if (!user.isActive) {

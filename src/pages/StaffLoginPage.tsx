@@ -6,8 +6,12 @@ import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { apiFetch } from '../lib/api';
 
-export function StaffLoginPage() {
-  const { staffLogin, bootstrapManager } = useAuth();
+interface StaffLoginPageProps {
+  expectedRole: 'ADMIN' | 'MANAGER';
+}
+
+export function StaffLoginPage({ expectedRole }: StaffLoginPageProps) {
+  const { staffLogin, bootstrapManager, logout } = useAuth();
   const { t } = useLanguage();
   const navigate = useNavigate();
 
@@ -23,6 +27,7 @@ export function StaffLoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const setupAvailable = needsSetup && expectedRole === 'MANAGER';
 
   const checkStatus = useCallback(() => {
     setChecking(true);
@@ -52,9 +57,22 @@ export function StaffLoginPage() {
     setError(null);
     try {
       const normalizedEmail = email.trim();
-      const user = needsSetup
-        ? await bootstrapManager({ name: name.trim(), email: normalizedEmail, phone: phone.trim(), password })
-        : await staffLogin(normalizedEmail, password);
+      const user = setupAvailable
+        ? expectedRole === 'MANAGER'
+          ? await bootstrapManager({ name: name.trim(), email: normalizedEmail, phone: phone.trim(), password })
+          : null
+        : await staffLogin(normalizedEmail, password, expectedRole);
+      if (!user) {
+        throw new Error('This admin login requires an existing account.');
+      }
+      if (user.role !== expectedRole) {
+        logout();
+        throw new Error(
+          expectedRole === 'MANAGER'
+            ? 'This account is not authorized for the Manager portal.'
+            : 'This account is not authorized for the Admin portal.',
+        );
+      }
       if (user.role === 'MANAGER') {
         navigate('/manager', { replace: true });
       } else {
@@ -77,12 +95,12 @@ export function StaffLoginPage() {
         <h1 className="mt-4 font-display text-xl font-bold text-[#0F172A]">
           {checking
             ? t('staff.checking')
-            : needsSetup
+            : setupAvailable
               ? t('staff.setupTitle')
               : t('staff.loginTitle')}
         </h1>
         <p className="mt-1.5 text-xs text-[#475569] leading-relaxed">
-          {needsSetup ? t('staff.setupDesc') : t('staff.loginDesc')}
+          {setupAvailable ? t('staff.setupDesc') : t('staff.loginDesc')}
         </p>
 
         {!checking && statusError && (
@@ -100,7 +118,7 @@ export function StaffLoginPage() {
 
         {!checking && !statusError && (
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            {needsSetup && (
+            {setupAvailable && (
               <>
                 <label className="block">
                   <span className="text-xs font-medium text-[#475569]">
@@ -148,10 +166,10 @@ export function StaffLoginPage() {
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
-                  minLength={needsSetup ? 8 : 1}
+                  minLength={setupAvailable ? 8 : 1}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder={needsSetup ? t('auth.minPassword') : ''}
+                  placeholder={setupAvailable ? t('auth.minPassword') : ''}
                   className="w-full px-3 py-2.5 pr-10 text-sm border border-[#E2E8F0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0A4D3C]/20 focus:border-[#0A4D3C]"
                 />
                 <button
@@ -188,7 +206,7 @@ export function StaffLoginPage() {
             >
               {submitting
                 ? t('staff.authenticating')
-                : needsSetup
+                : setupAvailable
                   ? t('staff.createManager')
                   : t('staff.signInConsole')}
             </button>

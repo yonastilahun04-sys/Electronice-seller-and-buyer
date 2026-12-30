@@ -37,7 +37,7 @@ export function StaffShell({
 
   const handleLogout = () => {
     logout();
-    navigate('/staff/login', { replace: true });
+    navigate(user?.role === 'MANAGER' ? '/manager/login' : '/admin/login', { replace: true });
   };
 
   return (

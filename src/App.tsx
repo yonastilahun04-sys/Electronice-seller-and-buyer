@@ -27,13 +27,16 @@ export default function App() {
             <Route path="/sell" element={<SellDevicePage />} />
             <Route path="/orders" element={<OrdersPage />} />
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/customer/login" element={<LoginPage />} />
 
             {/* Isolated Staff Entry & Protected RBAC Consoles */}
-            <Route path="/staff/login" element={<StaffLoginPage />} />
+            <Route path="/admin/login" element={<StaffLoginPage expectedRole="ADMIN" />} />
+            <Route path="/manager/login" element={<StaffLoginPage expectedRole="MANAGER" />} />
+            <Route path="/staff/login" element={<Navigate to="/manager/login" replace />} />
             <Route
               path="/admin"
               element={
-                <ProtectedRoute allowedRoles={['ADMIN', 'MANAGER']} redirectTo="/staff/login">
+                <ProtectedRoute allowedRoles={['ADMIN', 'MANAGER']} redirectTo="/admin/login">
                   <AdminDashboard />
                 </ProtectedRoute>
               }
@@ -41,7 +44,7 @@ export default function App() {
             <Route
               path="/manager"
               element={
-                <ProtectedRoute allowedRoles={['MANAGER']} redirectTo="/staff/login">
+                <ProtectedRoute allowedRoles={['MANAGER']} redirectTo="/manager/login">
                   <ManagerDashboard />
                 </ProtectedRoute>
               }
